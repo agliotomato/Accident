@@ -1,0 +1,4 @@
+﻿표본,사고수,제외수,지점수,동일행순서,M0열수,M1열수,기존설명변수동일,사고순서_SHA256
+전체,4564,0,327,True,15,17,True,bd951dda91d8802abdd8dcc2210baceae2f2bd2f3f737cc935cf9cbc7832fbd5
+불명제외,4563,1,327,True,15,17,True,de99aa9662d7a5858888fe9185d27ddd158fac601d00b8a648f9b940ddf2204d
+횡단보도내제외,4208,356,327,True,15,17,True,aacbae087d1244a6489bc08eaa8980b739baae93e59af52ab6b505cc155ad75d

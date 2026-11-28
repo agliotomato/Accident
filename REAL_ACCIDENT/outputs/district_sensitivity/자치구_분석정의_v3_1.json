@@ -1,0 +1,161 @@
+{
+  "version": "P0-v3.1-district",
+  "date": "2026-11-28",
+  "question": "운전자 조정 후 관계의 자치구 조정 및 제외 민감도",
+  "prior_protocol_sha256": "3bede9fb0c15fc5b596c1b75bfec37ca338ba95dd78ab2493de0b1edb213b8e1",
+  "input_sha256": {
+    "data/processed/최종분석용.csv": "37f7334861621dce98f5141cd9888a6c2b43f53ca4b84859c157c33fee1b6c49",
+    "data/raw/main/사고상세.csv": "11507eb1157dd62efebcaee977dea3fec7866c6c4f3e68b7ae346c3703f522b0"
+  },
+  "derived_input_sha256": "b9f41245ae861926ef60096cba9d72a9d324db17359df6aa275524a6e0fc655e",
+  "sample_n": 4515,
+  "sites": 327,
+  "districts": [
+    "강남구",
+    "강동구",
+    "강북구",
+    "강서구",
+    "관악구",
+    "광진구",
+    "구로구",
+    "금천구",
+    "노원구",
+    "도봉구",
+    "동대문구",
+    "동작구",
+    "마포구",
+    "서대문구",
+    "서초구",
+    "성동구",
+    "성북구",
+    "송파구",
+    "양천구",
+    "영등포구",
+    "용산구",
+    "은평구",
+    "종로구",
+    "중구",
+    "중랑구"
+  ],
+  "outcome_labels": [
+    "측면직각충돌",
+    "차대차-기타",
+    "횡단중",
+    "추돌(진행중)",
+    "차대사람-기타",
+    "차량단독-기타",
+    "정면충돌",
+    "차도통행중",
+    "보도통행중",
+    "기타 희소유형"
+  ],
+  "sample_order_sha256": "06b86e89625824e2d39d3a2294e30abd34ebac1d1ec20d3613460a67f09e47ed",
+  "base_columns": [
+    "CCTV_1km_개수",
+    "신호등부착대_1km_개수",
+    "안전표지_1km_개수",
+    "과속방지턱_1km_개수",
+    "시간_출퇴근",
+    "시간_심야",
+    "시간_새벽",
+    "연도_2024",
+    "연도_2025",
+    "기상_비",
+    "기상_그외",
+    "주말",
+    "월sin",
+    "월cos",
+    "도로_교차로 관련",
+    "도로_그외",
+    "연령_40세미만",
+    "연령_60세이상",
+    "성별_남",
+    "차종_승합",
+    "차종_그외"
+  ],
+  "district_columns": [
+    "자치구_강남구",
+    "자치구_강동구",
+    "자치구_강북구",
+    "자치구_강서구",
+    "자치구_관악구",
+    "자치구_광진구",
+    "자치구_구로구",
+    "자치구_금천구",
+    "자치구_노원구",
+    "자치구_도봉구",
+    "자치구_동대문구",
+    "자치구_동작구",
+    "자치구_마포구",
+    "자치구_서대문구",
+    "자치구_서초구",
+    "자치구_성동구",
+    "자치구_성북구",
+    "자치구_송파구",
+    "자치구_양천구",
+    "자치구_영등포구",
+    "자치구_용산구",
+    "자치구_은평구",
+    "자치구_종로구",
+    "자치구_중구",
+    "자치구_중랑구"
+  ],
+  "zero_district_type_cells": 20,
+  "estimator": "scikit-learn multinomial LogisticRegression, newton-cholesky, L2, l1_ratio=0",
+  "penalty": "10개 유형softmax; all slopes including 25 district indicators; intercept unpenalized",
+  "C_primary": 1.0,
+  "C_sensitivity": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "optimizer_reference_sha256": "0eeb9770af0dab7715b9eeeef8e276cc2bdcb1b422c08b917b3b32449ab28ab6",
+  "supersedes": "자치구_분석정의_v3.json; statistical choices unchanged, equivalent optimizer and 3 process workers",
+  "parallel_workers": 3,
+  "fit_options": {
+    "tol": 1e-07,
+    "max_iter": 2000,
+    "class_weight": null
+  },
+  "primary_comparison": "M2_L2 vs M3_자치구_L2 at C=1, same 4515 rows",
+  "primary_contrasts": [
+    {
+      "유형": "횡단중",
+      "변수": "시간_출퇴근"
+    },
+    {
+      "유형": "횡단중",
+      "변수": "시간_심야"
+    },
+    {
+      "유형": "횡단중",
+      "변수": "시간_새벽"
+    },
+    {
+      "유형": "정면충돌",
+      "변수": "시간_심야"
+    },
+    {
+      "유형": "차대차-기타",
+      "변수": "신호등부착대_1km_개수"
+    }
+  ],
+  "family_reporting": "기존 5개 관계를 고정해 점검; 새 p/BH/AIC 미산출; 명목 구간",
+  "bootstrap": {
+    "B": 499,
+    "seed": 20261128,
+    "unit": "지점ID",
+    "clusters_per_draw": 327,
+    "paired": true,
+    "interval": "percentile 2.5%,97.5%, exploratory, unadjusted",
+    "target": "고정된 원래 4515건 공변량에 같은 사고 가중치로 표준화",
+    "weights": "327개 지점 복원추출 횟수를 해당 지점의 모든 사고에 부여; 정규화하지 않음"
+  },
+  "leave_one_district_out": {
+    "n": 25,
+    "model": "M3_자치구_L2",
+    "C": 1.0,
+    "target": "각 제외 뒤 남은 사고의 관측 공변량에 동일 사고 가중치"
+  },
+  "facility_scale": "전체 327개 지점 IQR 및 P25/P75 고정"
+}

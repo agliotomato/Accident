@@ -1,0 +1,80 @@
+{
+  "analysis_date": "2026-11-28",
+  "protected_hashes": {
+    "data/processed/최종분석용.csv": "37f7334861621dce98f5141cd9888a6c2b43f53ca4b84859c157c33fee1b6c49",
+    "data/raw/main/사고상세.csv": "11507eb1157dd62efebcaee977dea3fec7866c6c4f3e68b7ae346c3703f522b0",
+    "notebooks/06.ipynb": "95a48501a311d7d2c598b16d5850226ca5eceaae86b9b9dd44fe3907c6b7581c",
+    "notebooks/07_multinomial_type_explanation.ipynb": "287ced243e16e77937350fe26f804fd98fc75fca277ab6539761d5a72050b90e",
+    "notebooks/08_comprehensive_analysis.ipynb": "d5835a503fdf86951a774bc00f5a9312a397facf4d60769a0c4126e095541d04",
+    "notebooks/09_road_form_comparison.ipynb": "5c4310c8adcc09a132789fa865c78bc710148bac303abcf71fe160a7dcf9c399",
+    "notebooks/10_driver_adjustment.ipynb": "5878afbe04a25dbeda35bde713d8060c79f10bd2e48aad6216c178fccf890800",
+    "docs/사고유형_도로형태_변수정의_v1.md": "318ae79583530fb07f953543134b1cbc8139208daee90aa1d225a035112659cf",
+    "docs/도로형태_추가_동일표본_비교.md": "e210ad685aafd1a9070940f98e6f4438d9819733e7913920235ddc9448416112",
+    "docs/운전자특성_추가_정의_v2.md": "57ad344d035a06e8d358359b39858379e3f37cedd4a265c84d4a43017a09b739",
+    "docs/운전자특성_추가_분석과_발표요약.md": "05ffafec7b3e7b465f827e0d4886d18d7f2094339727adbffeb6dc84ec1e213d",
+    "outputs/road_form_comparison/분석정의_v1.json": "4079b0ab56da80470d7eb236f77b46fc6858033a419ed1899f6a23204945dbea",
+    "outputs/driver_adjustment/M2_관심56계수.csv": "5cc93657521a3478cd0639370710ff95863e720104b02ed9c5b3893996bfab8b",
+    "outputs/driver_adjustment/관심56계수_비교.csv": "bd5c395d62282895c5c17b686d3069a1bd5398f296da247e8bd4114f3f8182de",
+    "outputs/driver_adjustment/기존09_재현검증.csv": "c1b7675a952a7573d278556951dd57ffd178ad78978b062a9aac004e527a1822",
+    "outputs/driver_adjustment/델타법_검산.csv": "7e9aa7a1977b2c3f99d5ce551f2ee864722559f0294e741e23bc16dd70c2e92c",
+    "outputs/driver_adjustment/모형진단_동일표본.csv": "d9808eaeafa04dd6e4f30c2a890d33e3688edccd2c558c8e2025481fc5430fc2",
+    "outputs/driver_adjustment/발표용_시간대_수치.csv": "777ce29af532763faea66fb127a58313b94846f5866a6f5e3aaf944ded52f163",
+    "outputs/driver_adjustment/발표용_시간대_운전자조정.png": "a48c8e2e907d47b78e34b35f9d29ade9913acf7965e77b1644906e72d013bc90",
+    "outputs/driver_adjustment/발표용_시설_수치.csv": "e5bff18738ed480b2b92eafc0620196f40078fd5ebf98a77f399f2ba407ce903",
+    "outputs/driver_adjustment/발표용_시설_운전자조정.png": "758b3e40fac71239f9d762d8abaa290b66adf3f5ad42a7adcd24b2dcac0f86a4",
+    "outputs/driver_adjustment/비교요약.csv": "4004c128bc31d3b1d6c0473103fa80da5f9989737635fa91d35d6e5c4cf0d13d",
+    "outputs/driver_adjustment/실행정보.json": "7ec683061239fa68e6e33fe33b78f70b8cebe12e29e20e65cf2bb70803bd3d01",
+    "outputs/driver_adjustment/운전자_동일표본_분석자료.csv": "b9f41245ae861926ef60096cba9d72a9d324db17359df6aa275524a6e0fc655e",
+    "outputs/driver_adjustment/운전자_변수정의_v2.csv": "76307e38b2e8b3de73f6a0516d10efc05eb8a53b8e8a3d6377d20b6f6cfc8550",
+    "outputs/driver_adjustment/운전자_분포.csv": "75b1a7c838475ddeb03ef532b5e1e22dd23d19aca468381d387bce433f6e5d3c",
+    "outputs/driver_adjustment/운전자범주_유형별_교차표.csv": "1171a69a80698d8cc9dca3b9948427c9f0b6c935145b35e977c6b3fe8d6545b3",
+    "outputs/driver_adjustment/운전자블록_전체검정.csv": "017847d2b8755654bcb220597174988bda0233162b94be2e05de4704eb7331e3",
+    "outputs/driver_adjustment/운전자추가_계수.csv": "46bf60a3ea4f7a2c9abe5c861602033ecc2e3af89db8a34f7e8254b50b4dc7ad",
+    "outputs/driver_adjustment/운전자추가_분석정의_v2.json": "3bede9fb0c15fc5b596c1b75bfec37ca338ba95dd78ab2493de0b1edb213b8e1",
+    "outputs/driver_adjustment/유형별_조정비중_차이.csv": "97ef909f14adc6bb5a2202b70cf9a6e0b811fab4612cd5906d1532a59ba5b42d",
+    "outputs/driver_adjustment/전체계수.csv": "e0bd1d1156feefddf0042d7e331b9b7ebc9bc31fbf6d4caadf1f1ab158c20d5c",
+    "outputs/driver_adjustment/조정비중_변화비교.csv": "56cf0eb8e6b6925ed02362b5bfe22dc24610ab06a6a048442fe10a1106c1b6bf",
+    "outputs/driver_adjustment/초기사양_0건셀.csv": "2584147697450c90ecf5f9058d52ca245c774b987534b7253238f552043b57f2",
+    "outputs/driver_adjustment/포함제외_특성.csv": "ea719ba84ce79a556dc4c72b6a62a1bbd490e10db3eebbba8b9e5a155065e1ef",
+    "outputs/driver_adjustment/표본흐름.csv": "f7a3afd62937a8ccd586df18bcc14d93a32378a624511e8b0e23ca8da922f042"
+  },
+  "protected_unchanged": true,
+  "protocol_sha256": "401277e2f0b6bf8c520da6bcd338956133beb4a2fdd640d2469bf3478540d9f7",
+  "notebook_code_sha256": "e17ea5487116f6f6f8c77da97f362179f54c0a312290d258d9e81b50c668a396",
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.1",
+    "nbclient": "0.11.0"
+  },
+  "same_sample_n": 4515,
+  "sites": 327,
+  "districts": 25,
+  "zero_cells": 20,
+  "optimizer_verification": [
+    {
+      "항목": "기준_조정비중_%",
+      "L_BFGS대비최대절대차_%p": 1.426305539453665e-05
+    },
+    {
+      "항목": "변경_조정비중_%",
+      "L_BFGS대비최대절대차_%p": 4.225862328510743e-05
+    },
+    {
+      "항목": "차이_%p",
+      "L_BFGS대비최대절대차_%p": 4.7604983282933944e-05
+    }
+  ],
+  "parallel_workers": 3,
+  "point_models": 6,
+  "bootstrap_replicates": 499,
+  "bootstrap_fits": 998,
+  "leave_one_district_out_fits": 25,
+  "max_gradient_boot": 9.95748172335256e-08,
+  "source_32_fields_preserved": true,
+  "elapsed_seconds": 236.69650379999075
+}
