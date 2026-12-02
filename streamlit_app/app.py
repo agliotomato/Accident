@@ -155,11 +155,9 @@ coef = r.coef
 with tabs[2]:
     st.subheader("로지스틱 회귀와 유의변수 (p < 0.05)")
     fs = r.fit_stats
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2 = st.columns(2)
     c1.metric("유의 항목 (p<0.05)", f"{fs['p005']} / {fs['n_interest']}")
     c2.metric("BH 보정 후 (q<0.05)", f"{fs['q005']} / {fs['n_interest']}")
-    c3.metric("모형 전체 검정 p", f"{fs['joint_p']:.1e}")
-    c4.metric("McFadden 의사 R²", f"{fs['mcfadden']:.3f}")
 
     t = coef[coef.interest & ~coef.term.isin(["hour_sin", "hour_cos"])].copy()
     t["판정"] = np.where(t.p < 0.05, np.where(t.odds_ratio > 1, "↑ 높아짐", "↓ 낮아짐"), "유의하지 않음")
