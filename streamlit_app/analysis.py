@@ -179,7 +179,7 @@ def _analyze(target: str, include_injury: bool = True) -> Result:
     warns = []
     epv = min(n_pos, n - n_pos) / (x.shape[1] - 1)
     if epv < EPV_WARN:
-        warns.append(f"사건 수 ÷ 계수 수가 {epv:.1f}로 10보다 작습니다. 계수가 불안정할 수 있으니 구간을 함께 보세요.")
+        warns.append(f"계수당 사건 수 {epv:.1f} (기준 {EPV_WARN:g} 미만)")
 
     # ── 기술 분석: 회귀 적합 여부와 관계없이 제공 ──
     vif = pd.DataFrame({

@@ -50,9 +50,7 @@ with st.sidebar:
         index=ok.사고유형.tolist().index("횡단중") if "횡단중" in ok.사고유형.values else 0,
         format_func=lambda t: f"{t} ({int(ok.set_index('사고유형').loc[t, '건수']):,}건)")
     include_injury = st.checkbox(
-        "피해 인원(사망·중상·경상·부상자수) 포함", value=True,
-        help="피해 인원은 사고가 난 뒤의 결과입니다. 빼면 사고 이전 조건(날씨·시각·차종·시설 등)만으로 분석합니다. "
-             "넣었을 때 추정이 불안정한 유형은 자동으로 빼고 다시 추정합니다.")
+        "피해 인원(사망·중상·경상·부상자수) 포함", value=True)
     rare = types[~types.분석가능]
     if len(rare):
         st.caption("건수가 50건 미만이라 분석하지 않는 유형: "
@@ -68,7 +66,6 @@ with st.sidebar:
     st.caption("자료: 서울 TMACS 사고누적지점 327곳, 2023–2025년 사망·중상사고 4,515건")
 
 st.title(f"사고유형 분석: {target}")
-st.caption("어떤 조건의 사고일수록 이 유형일 가능성이 높은가 — 관련성을 보여주며 인과관계를 증명하지 않습니다.")
 
 with st.spinner(f"{target} 분석 중…"):
     try:
@@ -82,15 +79,13 @@ m1, m2, m3, m4 = st.columns(4)
 m1.metric(f"{target} (=1) · {pct(base_rate)}", f"{r.n_pos:,}건")
 m2.metric("나머지 유형 (=0)", f"{r.n - r.n_pos:,}건")
 m3.metric("분석 지점", f"{r.n_sites}곳")
-m4.metric("사건 수÷계수 수", f"{r.epv:.1f}", help="10 이상이면 계수를 추정하기에 충분한 사건 수로 봅니다.")
+m4.metric("사건 수÷계수 수", f"{r.epv:.1f}")
 for w in r.warnings:
     st.warning(w)
 for note in r.notes:
     st.info(note)
 if r.model_error:
-    st.error("**회귀 추정을 보류했습니다.** " + r.model_error + "  \n"
-             "특정 조건에서 이 유형이 전혀 없거나(완전 분리) 추정이 불안정하다는 뜻입니다. "
-             "아래 ①·② 기술 분석만 제공합니다.")
+    st.error("회귀 추정 보류 · " + r.model_error)
 
 tabs = st.tabs(["① 레이블링", "② 상관 분석", "③ 회귀 결과", "④ 조정 확률", "⑤ 결론"])
 
@@ -105,15 +100,10 @@ with tabs[0]:
         tooltip=["사고유형", alt.Tooltip("건수:Q", format=","), alt.Tooltip("비율:Q", format=".1%")])
     text = chart.mark_text(align="left", dx=4, fontSize=11, color="#4a5866").encode(text=alt.Text("건수:Q", format=","))
     st.altair_chart((chart + text).properties(height=34 * len(t)), width="stretch")
-    st.markdown(
-        f"- **불균형:** {target} 비율은 {pct(base_rate)}입니다. 관련 변수를 볼 때는 비율보다 사건 수가 중요하며, "
-        f"사건 수 ÷ 계수 수 = {min(r.n_pos, r.n-r.n_pos):,} ÷ 19 = **{r.epv:.1f}** "
-        f"({'10 이상, 충분' if r.epv >= 10 else '10 미만, 결과가 불안정할 수 있음'}). 리샘플링은 하지 않습니다.\n"
-        f"- **0의 의미:** 0도 사고입니다. 결과는 ‘사고가 났을 때 그 사고가 {target}일 가능성’에 관한 비교입니다.")
 
 # ── ② 상관 분석 ──
 with tabs[1]:
-    st.subheader("각 변수와 선택 유형의 기초 상관")
+    st.subheader("각 변수와 선택 유형의 상관 (조정 전)")
     cy = r.corr_y.assign(방향=np.where(r.corr_y.r >= 0, "양(+)", "음(−)"))
     lim = max(0.15, float(cy.r.abs().max()) * 1.15)
     bars = alt.Chart(cy).mark_bar(cornerRadiusEnd=3, height=14).encode(
@@ -125,7 +115,6 @@ with tabs[1]:
         text=alt.Text("r:Q", format="+.3f"))
     rule = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color="#8a96a3").encode(x="x:Q")
     st.altair_chart((rule + bars + lbl).properties(height=300), width="stretch")
-    st.caption("조정 전 단순 상관입니다. 상관이 작다고 변수를 빼지 않았습니다(여러 조건을 함께 봐야 하므로).")
 
     st.subheader("변수끼리의 상관 (시설 4종) — 공선성 점검")
 
@@ -145,11 +134,8 @@ with tabs[1]:
     st.altair_chart(heat(r.facility_corr, "지점 327곳 기준"), width="content")
     a, b = g[0][1], g[1][1]
     vmax = r.vif.VIF.max()
-    st.markdown(
-        f"- CCTV–신호등 상관은 {g[0][0]} **{a.iloc[0, 1]:.2f}**, {g[1][0]} **{b.iloc[0, 1]:.2f}**로 비슷합니다. "
-        "유형의 특징이 아니라 ‘시설이 많은 곳은 다른 시설도 많은’ 장소의 특성입니다.\n"
-        f"- **공선성(VIF):** 최대 {vmax:.2f} ({r.vif.loc[r.vif.VIF.idxmax(), 'label']}). "
-        + ("5 미만이라 모든 변수를 함께 넣어도 됩니다." if vmax < 5 else "5 이상인 항목은 해석에 주의하세요."))
+    st.caption(f"CCTV–신호등 상관 · {g[0][0]} {a.iloc[0, 1]:.2f} · {g[1][0]} {b.iloc[0, 1]:.2f}")
+    st.caption(f"최대 VIF {vmax:.2f} ({r.vif.loc[r.vif.VIF.idxmax(), 'label']})")
     with st.expander("VIF 전체 보기"):
         st.dataframe(r.vif[["label", "VIF"]].rename(columns={"label": "항목"}).round(2),
                      hide_index=True, width="stretch")
@@ -160,7 +146,7 @@ with tabs[1]:
 if r.model_error:
     for i in (2, 3, 4):
         with tabs[i]:
-            st.info("회귀 추정을 보류해 이 단계는 제공하지 않습니다. 이유: " + r.model_error)
+            st.info("회귀 추정 보류")
     st.stop()
 
 coef = r.coef
@@ -174,7 +160,6 @@ with tabs[2]:
     c2.metric("BH 보정 후 (q<0.05)", f"{fs['q005']} / {fs['n_interest']}")
     c3.metric("모형 전체 검정 p", f"{fs['joint_p']:.1e}")
     c4.metric("McFadden 의사 R²", f"{fs['mcfadden']:.3f}")
-    st.caption("유의 항목만 골라 다시 적합하지 않았습니다. 의사 R²는 ‘설명 비율’이 아니며, 이 분석은 예측이 아니라 관련성 확인이 목적입니다.")
 
     t = coef[coef.interest & ~coef.term.isin(["hour_sin", "hour_cos"])].copy()
     t["판정"] = np.where(t.p < 0.05, np.where(t.odds_ratio > 1, "↑ 높아짐", "↓ 낮아짐"), "유의하지 않음")
@@ -194,8 +179,7 @@ with tabs[2]:
                  x="odds_ratio:Q", color=color, tooltip=tip)
              + alt.Chart(pd.DataFrame({"x": [1]})).mark_rule(color="#8a96a3", strokeDash=[4, 3]).encode(x="x:Q"))
     st.altair_chart(chart.properties(height=26 * len(t) + 40), width="stretch")
-    st.caption(f"선이 1을 넘나들지 않으면 p < 0.05. 시각은 sin·cos 두 항을 함께 검정: p = {r.hour_p:.2e} "
-               f"({'유의' if r.hour_p < 0.05 else '유의하지 않음'}) → ④ 조정 확률의 시각 그래프로 확인.")
+    st.caption(f"가로선 = 95% 신뢰구간 · 시각 공동검정 p = {r.hour_p:.2e}")
 
     show = coef[coef.term != "Intercept"][["label", "odds_ratio", "ci_lower", "ci_upper", "p", "q", "post_crash"]].copy()
     show.columns = ["항목", "오즈비", "95% 하한", "95% 상한", "p", "BH q", "사고 후 결과"]
@@ -208,9 +192,8 @@ with tabs[2]:
 
 # ── ④ 조정 확률 ──
 with tabs[3]:
-    st.subheader("조정 확률: 다른 조건은 그대로 두고 한 조건만 바꿨을 때")
-    st.caption("각 사고의 나머지 조건은 실제 값 그대로 두고 관심 조건만 같은 값으로 바꿔 계산한 "
-               f"{target} 확률의 평균입니다(예측 마진). 구간: 지점 군집 표준오차 기반 95%. 점선: 전체 비율 {pct(base_rate)}.")
+    st.subheader("조건별 조정 확률")
+    st.caption(f"점선 = 전체 비율 {pct(base_rate)} · 구간 = 95% 신뢰구간")
     ref_rule = alt.Chart(pd.DataFrame({"y": [base_rate]})).mark_rule(color=REF, strokeDash=[4, 3]).encode(y="y:Q")
     ymax = float(min(1, max(r.adj_cat.상한.max(), r.adj_hour.상한.max(), base_rate * 2) * 1.15))
     yscale = alt.Scale(domain=[0, ymax])
@@ -266,7 +249,7 @@ with tabs[3]:
                                                 alt.Tooltip("확률:Q", format=".1%")])
               ).properties(title=f"{A.LABELS[k]} (p={p:.3f})", height=220)
         c.altair_chart(ch, width="stretch")
-    st.caption("x축은 지점 분포의 5–95% 범위. 청록색 선은 p < 0.05. 시설 수는 지점 단위 값이라 장소 특성(보행량·주거지 등)이 섞일 수 있습니다.")
+    st.caption("시설 수는 지점별 5–95백분위 범위 · 청록색은 p < 0.05")
 
     st.markdown("#### 제1당사자 연령 · 피해 인원")
     c1, c2 = st.columns([1, 2])
@@ -297,7 +280,7 @@ with tabs[3]:
                                                                              sort=list(A.COUNTS.values())))
     if not cnt.empty:
         c2.altair_chart(cnt_chart.resolve_scale(x="independent"), width="content")
-    c2.caption("피해 인원은 사고가 난 **뒤의** 결과입니다. 유형마다 다치는 사람 수가 다른 구성 차이를 보여줄 뿐, 예방 요인이 아닙니다. 관측 20건 이상인 값만 표시.")
+        c2.caption("관측 20건 이상인 값만 표시")
 
     dl = pd.concat([r.adj_cat.assign(구분="범주형"), r.adj_hour.assign(구분="시각"),
                     r.adj_fac.assign(구분="시설"), r.adj_count.assign(구분="피해 인원"),
@@ -310,7 +293,7 @@ with tabs[4]:
     st.subheader(f"어떤 사고일수록 {target}일 가능성이 높은가")
     con = A.conclusions(r)
     if con.empty:
-        st.info("p < 0.05로 유의한 조건이 없습니다. 이 자료에서는 뚜렷한 관련 조건을 찾지 못했습니다.")
+        st.info("p < 0.05인 조건 없음")
     else:
         def card(df, title, icon):
             st.markdown(f"##### {icon} {title}")
@@ -327,19 +310,4 @@ with tabs[4]:
         with c2:
             card(con[con.방향 == "낮음"], f"{target}일 확률이 낮은 사고", "▼")
 
-        pre = con[~con.사고후]
-        hi_ = pre[pre.방향 == "높음"].조건.tolist()
-        lo_ = pre[pre.방향 == "낮음"].조건.tolist()
-        sent = f"**{target}**을(를) 입력했을 때, "
-        if hi_:
-            sent += "‘" + "’, ‘".join(hi_) + f"’ 조건의 사고일수록 {target}일 가능성이 높았고"
-        if lo_:
-            sent += (", " if hi_ else "") + "‘" + "’, ‘".join(lo_) + "’ 조건의 사고는 낮았습니다."
-        elif hi_:
-            sent += "습니다."
-        if not hi_ and not lo_:
-            sent += "사고 이전 조건 중에는 유의한 항목이 없고, 피해 인원(사고 후 결과)만 유의했습니다."
-        st.markdown(sent)
-    st.caption(f"전체 평균 {target} 비율 {pct(base_rate)} · 유의수준 p < 0.05 · "
-               "서울 사고누적지점 327곳의 사망·중상사고 안에서의 **관련성**이며 인과관계·사고 발생위험이 아닙니다. "
-               "교통량·보행량·조명은 측정되지 않았습니다.")
+    st.caption(f"전체 {target} 비율 {pct(base_rate)} · 유의수준 p < 0.05")
